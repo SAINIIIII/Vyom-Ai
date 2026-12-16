@@ -3,8 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - VYOM_India_Android_Source.zip
 permissions:
   contents: read
 jobs:
@@ -12,29 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract original source
-        run: |
-          test -f VYOM_India_Android_Source.zip
-          mkdir -p project
-          unzip -q VYOM_India_Android_Source.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Install SDK
-        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Download models and compile APK
-        working-directory: project
-        run: |
-          bash scripts/models.sh
-          bash scripts/test.sh
-          gradle --no-daemon :app:assembleDebug
+      - run: bash scripts/models.sh
+      - run: bash scripts/test.sh
+      - run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: VYOM-offline-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
