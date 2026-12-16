@@ -1,2 +1,2 @@
-# VYOM India 2.0
-Offline voice commands, graphite/emerald interface, optional encrypted voice ID (off by default). Microphone use is opt-in with visible foreground notification. Secure device authentication remains required for lock and voice enrollment. Cloud AI is not connected. Debug build from Actions; hardware testing is required.
+# VYOM 3.0
+Monochrome dark interface, optional voice ID, offline commands, aliases and installed-app matching. While VYOM is visible, ordinary app actions open automatically. Android background-launch limits require tapping the notification when outside the app. Calling opens the system dialer with a number or a unique saved contact, and the user confirms the call. Contacts permission is optional. Secure lock/unlock uses Android authentication. No cloud AI key. Phone testing required.
