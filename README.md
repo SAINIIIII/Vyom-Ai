@@ -1,2 +1,2 @@
-# VYOM India
-Offline Hindi / Indian-English voice assistant. No cloud AI API key required. Use the Actions tab to download a debug APK. Voice ID is experimental; sensitive actions require on-device authentication. Microphone use is opt-in and visible. No secure-lock bypass.
+# VYOM India 2.0
+Offline voice commands, graphite/emerald interface, optional encrypted voice ID (off by default). Microphone use is opt-in with visible foreground notification. Secure device authentication remains required for lock and voice enrollment. Cloud AI is not connected. Debug build from Actions; hardware testing is required.
